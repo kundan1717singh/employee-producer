@@ -1,0 +1,73 @@
+spring:
+  application:
+    name: employee-producer
+
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:127.0.0.1:9092,127.0.0.1:9094,127.0.0.1:9096}
+
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.apache.kafka.common.serialization.StringSerializer
+      acks: all
+      retries: 2147483647
+      batch-size: 65536
+      buffer-memory: 33554432
+      compression-type: lz4
+
+      properties:
+        enable.idempotence: true
+        max.in.flight.requests.per.connection: 5
+        linger.ms: 10
+        request.timeout.ms: 30000
+        delivery.timeout.ms: 120000
+        max.block.ms: 60000
+
+server:
+  port: 8081
+
+# Employee ingestion configuration
+app:
+  kafka:
+    topic: ${EMPLOYEE_KAFKA_TOPIC:employee_create_event}
+
+  ingestion:
+    file-path: ${EMPLOYEE_FILE_PATH:data/employees-performance.ndjson}
+
+# Actuator health and monitoring configuration
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+
+  endpoint:
+    health:
+      show-details: always
+      show-components: always
+      probes:
+        enabled: true
+
+  metrics:
+    tags:
+      application: ${spring.application.name}
+
+# Application logging configuration
+logging:
+  structured:
+    format:
+      console: logstash
+
+  level:
+    root: INFO
+    com.employee.producer: INFO
+    org.springframework.kafka: INFO
+    org.apache.kafka: WARN
+
+# Swagger and OpenAPI configuration
+springdoc:
+  show-actuator: true
+  api-docs:
+    enabled: true
+  swagger-ui:
+    enabled: true
+    disable-swagger-default-url: true

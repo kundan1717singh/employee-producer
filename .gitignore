@@ -1,0 +1,57 @@
+# Maven build output
+target/
+*.class
+*.jar
+*.war
+*.ear
+!.mvn/wrapper/maven-wrapper.jar
+
+# IntelliJ IDEA
+.idea/
+*.iml
+*.iws
+*.ipr
+out/
+
+# Eclipse
+.classpath
+.project
+.settings/
+
+# VS Code
+.vscode/
+
+# Application logs
+logs/
+*.log
+
+# Employee data and performance files
+data/
+*.ndjson
+employees*.json
+docker-performance*.csv
+kafka-performance*.log
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+secrets/
+*.pem
+*.key
+*.p12
+*.jks
+
+# Local application configuration
+application-local.yml
+application-local.yaml
+application-local.properties
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# JVM generated files
+hs_err_pid*
+replay_pid*
+*.hprofdocker run script.bat.txt
